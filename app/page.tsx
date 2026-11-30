@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { HeroCarousel, type Slide } from "@/components/HeroCarousel";
 import { Placeholder } from "@/components/Placeholder";
+import { YouTubeCard } from "@/components/YouTubeCard";
+import { watchVideos } from "@/lib/videos";
 import { site } from "@/lib/content";
 import { UpcomingList } from "@/components/UpcomingList";
 
@@ -69,13 +71,9 @@ export default function Home() {
 
       <section id="watch" className="mx-auto max-w-6xl px-6 py-20">
         <h2 className="font-display text-3xl md:text-4xl">Watch</h2>
-        <p className="mt-3 max-w-2xl text-ink/75">A 60 to 90 second reel, followed by captioned talk clips by topic.</p>
+        <p className="mt-3 max-w-2xl text-ink/75">See Dr. Jones on stage, at forums and in training.</p>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {["Speaker reel", "Forum highlights", "Training performance"].map((t) => (
-            <div key={t} className="aspect-video overflow-hidden rounded-sm bg-gradient-to-br from-navy to-ink p-4 text-white">
-              <div className="flex h-full flex-col justify-between"><Placeholder>Video pending</Placeholder><p className="font-semibold">{t}</p></div>
-            </div>
-          ))}
+          {watchVideos.map((v) => <YouTubeCard key={v.title} video={v} />)}
         </div>
       </section>
 
