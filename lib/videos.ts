@@ -3,9 +3,9 @@
 export type Video = { title: string; url: string };
 
 export const watchVideos: Video[] = [
-  { title: "Speaker reel", url: "" },
-  { title: "Forum highlights", url: "" },
-  { title: "Training performance", url: "" },
+  { title: "Interactive Based Performance Theater", url: "https://youtu.be/_9wHJK_tUUg" },
+  { title: "My American Dream: A Human Trafficking Story", url: "https://youtu.be/XZrBqWPkZJw" },
+  { title: "The Importance of Consent", url: "https://youtu.be/bA4c5STCrjo" },
 ];
 
 export function youtubeId(url: string): string | null {
